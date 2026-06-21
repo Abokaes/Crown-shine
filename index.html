@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crown-shine</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; --gold: #d4af37; --gold-txt: #8c6d12; }
+    body { max-width: 600px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1 { color: var(--gold-txt); border-bottom: 2px solid var(--gold); }
+    @media (prefers-color-scheme: dark) { h1 { color: var(--gold); } }
+    .skip { position: absolute; top: -99px; background: var(--gold); color: #000; padding: 0.5rem; }
+    .skip:focus { top: 0; }
+    .field { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.5rem; }
+    textarea { width: 100%; min-height: 100px; padding: 0.5rem; border: 1px solid #888; border-radius: 4px; background: transparent; color: inherit; }
+    textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+    #counter { text-align: right; font-size: 0.85rem; color: #666; margin-top: 0.25rem; }
+    .warn { color: #c62828; font-weight: bold; }
+    button { background: var(--gold); border: none; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer; font-weight: bold; color: #000; margin-top: 1rem; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header><h1><span role="img" aria-label="Crown">👑</span> Crown-shine</h1></header>
+  <main id="main"><p>We value your feedback. Let us know how we can improve.</p>
+    <form id="feedback-form"><div class="field">
+        <label for="message">Your Message <span style="color:#c62828" aria-hidden="true">*</span></label>
+        <textarea id="message" maxlength="200" required aria-describedby="counter" placeholder="Tell us what's on your mind..."></textarea>
+        <div id="counter"><span id="count-view">0 / 200</span><span id="live-msg" class="sr-only" aria-live="polite"></span></div>
+      </div><button type="submit">Submit Feedback</button></form></main>
+  <script>
+    const box = document.getElementById('message'), view = document.getElementById('count-view'), live = document.getElementById('live-msg'), ctr = document.getElementById('counter');
+    box.oninput = () => {
+      const len = box.value.length, rem = 200 - len;
+      view.textContent = `${len} / 200`;
+      ctr.className = len >= 180 ? 'warn' : '';
+      if (len === 180 || len === 200 || len % 50 === 0) live.textContent = `${rem} characters remaining`;
+    };
+    document.getElementById('feedback-form').onsubmit = (e) => {
+      e.preventDefault(); alert('Thank you!');
+      box.value = ''; view.textContent = '0 / 200'; ctr.className = ''; live.textContent = '';
+    };
+  </script>
+  <footer><hr aria-hidden="true"><p><small>&copy; 2025 Crown-shine Project</small></p></footer>
+</body>
+</html>
