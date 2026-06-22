@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crown-shine</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; --gold: #d4af37; --gold-txt: #8c6d12; }
+    body { max-width: 600px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1 { color: var(--gold-txt); border-bottom: 2px solid var(--gold); }
+    @media (prefers-color-scheme: dark) { h1 { color: var(--gold); } }
+    .search-wrap { position: relative; display: inline-block; }
+    input { padding: 0.5rem; padding-right: 2rem; border: 1px solid #ccc; border-radius: 4px; background: transparent; color: inherit; }
+    input:focus { outline: 2px solid var(--gold); }
+    kbd { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: #eee; border: 1px solid #ccc; border-radius: 3px; padding: 0 4px; font-size: 0.8rem; color: #666; pointer-events: none; }
+    input:focus + kbd { display: none; }
+    .skip { position: absolute; top: -99px; background: var(--gold); color: #000; padding: 0.5rem; }
+    .skip:focus { top: 0; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to main content</a>
+  <header><h1><span role="img" aria-label="Crown">👑</span> Crown-shine</h1></header>
+  <main id="main">
+    <div class="search-wrap">
+      <input type="search" id="search" placeholder="Search features..." aria-label="Search" aria-keyshortcuts="/">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <p>Welcome to Crown-shine.</p>
+  </main>
+  <script>
+    window.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+        e.preventDefault(); document.getElementById('search').focus();
+      }
+    });
+  </script>
+</body>
+</html>
