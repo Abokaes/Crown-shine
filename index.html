@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crown-shine</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; --gold: #d4af37; --gold-txt: #8c6d12; }
+    body { max-width: 600px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1 { color: var(--gold-txt); border-bottom: 2px solid var(--gold); display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    @media (prefers-color-scheme: dark) { h1 { color: var(--gold); } }
+    .btn-copy { background: none; border: 1px solid currentColor; border-radius: 4px; padding: 0.2rem 0.5rem; cursor: pointer; font-size: 0.8rem; color: inherit; }
+    .btn-copy:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+    .skip { position: absolute; top: -99px; background: var(--gold); color: #000; padding: 0.5rem; z-index: 10; }
+    .skip:focus { top: 0; }
+    .feedback { font-size: 0.8rem; font-weight: normal; color: #2e7d32; }
+    @media (prefers-color-scheme: dark) { .feedback { color: #81c784; } }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to main content</a>
+  <header>
+    <h1>
+      <span id="pn">Crown-shine</span>
+      <button class="btn-copy" aria-label="Copy project name" onclick="cp()">Copy</button>
+      <span id="fb" class="feedback" aria-live="polite"></span>
+    </h1>
+  </header>
+  <main id="main"><p>A regal project for excellence.</p></main>
+  <script>
+    let t; function cp() {
+      navigator.clipboard.writeText(document.getElementById('pn').innerText).then(() => {
+        const f = document.getElementById('fb'); f.innerText = 'Copied!';
+        clearTimeout(t); t = setTimeout(() => f.innerText = '', 2000);
+      });
+    }
+  </script>
+</body>
+</html>
