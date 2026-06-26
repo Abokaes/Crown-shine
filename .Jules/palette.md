@@ -1,0 +1,3 @@
+## 2026-06-26 - Keyboard Shortcut for Search Discoverability
+**Learning:** Adding a `/` keyboard shortcut for search is a common power-user pattern, but it requires a visual hint (like a `<kbd>` element) to make it discoverable for all users. Using `aria-keyshortcuts` ensures screen reader users are also aware of the feature. To prevent interference, always check if the user is already in an input or contenteditable element before triggering global shortcuts.
+**Action:** Always pair global keyboard shortcuts with visual hints and `aria-keyshortcuts`, and ensure they don't fire when the user is already typing in another field.

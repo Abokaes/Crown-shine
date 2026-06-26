@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crown-shine</title>
+  <style>
+    :root { color-scheme: light dark; --gold: #8c6d12; }
+    @media (prefers-color-scheme: dark) { :root { --gold: #d4af37; } }
+    body { max-width: 600px; margin: 2rem auto; padding: 0 1rem; font-family: system-ui, sans-serif; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--gold); margin-bottom: 1rem; flex-wrap: wrap; }
+    header div { position: relative; display: flex; align-items: center; }
+    input { padding: 0.5rem 2rem 0.5rem 0.5rem; border: 1px solid #767676; border-radius: 6px; background: transparent; color: inherit; }
+    input:focus { outline: 2px solid var(--gold); border-color: transparent; }
+    input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+    kbd { position: absolute; right: 0.5rem; font-size: 0.75rem; border: 1px solid currentColor; border-radius: 3px; padding: 2px 4px; pointer-events: none; opacity: 0.7; }
+    input:focus + kbd { opacity: 0; }
+    a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Crown-shine</h1>
+    <div>
+      <input type="search" id="search" placeholder="Search..." aria-label="Search site content" aria-keyshortcuts="/">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+  </header>
+  <main><p>A regal project for excellence.</p></main>
+  <script>
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+        e.preventDefault(); document.getElementById('search')?.focus();
+      }
+    });
+  </script>
+</body>
+</html>
