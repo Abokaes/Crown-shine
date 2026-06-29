@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crown-shine</title>
+    <style>
+        :root { color-scheme: light dark; --gold: #8c6d12; }
+        body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .skip-link { position: absolute; top: -40px; left: 0; background: var(--gold); color: #fff; padding: 8px; z-index: 100; }
+        .skip-link:focus { top: 0; }
+        h1 { color: var(--gold); display: inline; margin-right: 1rem; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+        button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+    </style>
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header><nav><h1>Crown-shine</h1>
+        <button id="copy-btn" aria-label="Copy title" aria-describedby="status">Copy</button>
+        <span id="status" role="status" aria-live="polite" class="sr-only"></span>
+    </nav></header>
+    <main id="main">
+        <p>Welcome to Crown-shine. An accessible project foundation.</p>
+    </main>
+    <footer><p>&copy; 2026 Crown-shine</p></footer>
+    <script>
+        let tid; const btn = document.getElementById('copy-btn'), stat = document.getElementById('status');
+        btn.onclick = async () => {
+            try {
+                await navigator.clipboard.writeText("Crown-shine");
+                clearTimeout(tid); btn.innerText = 'Copied!'; stat.innerText = 'Copied to clipboard';
+                tid = setTimeout(() => { btn.innerText = 'Copy'; stat.innerText = ''; }, 2000);
+            } catch (e) { stat.innerText = 'Copy failed'; }
+        }
+    </script>
+</body>
+</html>
