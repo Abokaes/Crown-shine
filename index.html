@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#826511" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#d4af37" media="(prefers-color-scheme: dark)">
+    <title>Crown-shine | Premium Jewellery</title>
+    <style>
+        :root { color-scheme: light dark; --brand-gold: #826511; --bg: #fff; --text: #1a1a1a; --border: #eee; }
+        @media (prefers-color-scheme: dark) { :root { --brand-gold: #d4af37; --bg: #121212; --text: #f5f5f5; --border: #333; } }
+        body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.5; }
+        .skip-link { position: absolute; top: -40px; left: 0; background: var(--brand-gold); color: #fff; padding: 8px; z-index: 100; transition: 0.2s; text-decoration: none; }
+        .skip-link:focus { top: 0; }
+        header { border-bottom: 1px solid var(--brand-gold); padding: 1rem; text-align: center; }
+        header h1 { margin: 0 0 1rem; color: var(--brand-gold); font-size: 1.5rem; letter-spacing: 2px; text-transform: uppercase; }
+        #search-container { position: relative; display: inline-block; }
+        #site-search { padding: 0.5rem 2.5rem 0.5rem 0.75rem; border: 1px solid var(--brand-gold); background: transparent; color: inherit; border-radius: 4px; outline-color: var(--brand-gold); }
+        #search-hint { position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%); background: var(--border); border: 1px solid var(--brand-gold); padding: 2px 6px; border-radius: 3px; font-size: 0.75rem; pointer-events: none; opacity: 0.8; }
+        main { padding: 2rem; max-width: 800px; margin: 0 auto; outline: none; }
+        footer { text-align: center; padding: 2rem; font-size: 0.875rem; opacity: 0.8; border-top: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header>
+        <h1>Crown-shine</h1>
+        <div id="search-container">
+            <input type="search" id="site-search" placeholder="Search collection..." aria-label="Search collection" aria-keyshortcuts="/">
+            <kbd id="search-hint" aria-hidden="true">/</kbd>
+        </div>
+    </header>
+    <main id="main-content" tabindex="-1">
+        <h2>Exquisite Elegance</h2>
+        <p>Discover our curated collection of timeless jewellery, crafted for those who appreciate the finer things in life.</p>
+    </main>
+    <footer><p>&copy; 2024 Crown-shine. All rights reserved.</p></footer>
+    <script>
+        const s = document.getElementById('site-search'), h = document.getElementById('search-hint');
+        document.addEventListener('keydown', e => {
+            if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && !document.activeElement.isContentEditable) {
+                e.preventDefault(); s.focus();
+            }
+        });
+        s.onfocus = () => h.style.display = 'none';
+        s.onblur = () => { if (!s.value) h.style.display = 'block'; };
+    </script>
+</body>
+</html>
