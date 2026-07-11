@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#826511" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#d4af37" media="(prefers-color-scheme: dark)">
+  <title>Crown-shine | Premium Jewellery</title>
+  <style>
+    :root { color-scheme: light dark; --bg: #fff; --text: #1a1a1a; --brand: #826511; --border: #eee; --skip-text: #fff; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #1a1a1a; --text: #f5f5f5; --brand: #d4af37; --border: #444; --skip-text: #000; } }
+    body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.5; }
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--brand); color: var(--skip-text); padding: 8px; z-index: 100; transition: top 0.2s; }
+    .skip-link:focus { top: 0; }
+    header, footer { border-bottom: 1px solid var(--border); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+    footer { border-top: 1px solid var(--border); border-bottom: none; margin-top: 2rem; font-size: 0.875rem; }
+    main { padding: 2rem 5%; max-width: 800px; margin: 0 auto; outline: none; }
+    h1 { color: var(--brand); margin: 0; font-size: 1.5rem; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <header><h1>Crown-shine</h1></header>
+  <main id="main" tabindex="-1">
+    <h2>Elegance in Every Detail</h2>
+    <p>Welcome to Crown-shine, where premium craftsmanship meets timeless jewellery design. Our collections are curated for those who appreciate the finer things in life.</p>
+  </main>
+  <footer><p>&copy; 2024 Crown-shine. All rights reserved.</p></footer>
+</body>
+</html>
