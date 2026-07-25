@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#826511" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#d4af37" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <title>Crown-shine | Premium Jewellery</title>
+  <style>
+    :root { color-scheme: light dark; --gold: #826511; --gold-contrast: #fff; --shadow: rgba(130, 101, 17, 0.3); --bg: #fff; --text: #111; }
+    @media (prefers-color-scheme: dark) { :root { --gold: #d4af37; --gold-contrast: #000; --shadow: rgba(212, 175, 55, 0.3); --bg: #111; --text: #eee; } }
+    body { font-family: "Playfair Display", serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+    .skip-link { position: absolute; top: -100px; left: 0; background: var(--gold); color: var(--gold-contrast); padding: 0.5rem 1rem; z-index: 100; text-decoration: none; font-weight: bold; transition: top 0.2s ease; }
+    .skip-link:focus { top: 0; outline: 2px solid var(--gold-contrast); outline-offset: -4px; }
+    header, main, footer { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    main:focus { outline: none; }
+    main:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    h1 { color: var(--gold); margin: 0 0 1rem; font-size: 2.5rem; letter-spacing: 0.1rem; }
+    .search-container { position: relative; margin-bottom: 2rem; }
+    input[type="search"] { width: 100%; padding: 0.8rem 3rem 0.8rem 1rem; border: 1px solid var(--gold); background: transparent; color: inherit; font-family: inherit; font-size: 1rem; box-sizing: border-box; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    input[type="search"]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 8px var(--shadow); }
+    input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+    .search-hint { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); pointer-events: none; opacity: 0.6; }
+    kbd { border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; font-family: sans-serif; font-size: 0.8rem; }
+    #clear { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: inherit; cursor: pointer; display: none; padding: 0.2rem; font-size: 1.1rem; }
+    #clear:focus-visible { outline: 2px solid var(--gold); border-radius: 4px; }
+    #featured { border: 1px solid var(--gold); padding: 1.5rem; margin-top: 2rem; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; text-align: left; }
+    #featured h3 { margin: 0; color: var(--gold); font-size: 1.35rem; }
+    #featured p { margin: 0.25rem 0 0; font-size: 0.9rem; opacity: 0.8; }
+    #featured strong { font-family: monospace; font-size: 1rem; background: var(--shadow); padding: 2px 6px; border-radius: 3px; }
+    #copy-sku { background: var(--gold); color: var(--gold-contrast); border: none; padding: 0.5rem 1.2rem; border-radius: 4px; font-weight: bold; cursor: pointer; transition: opacity 0.2s ease; font-family: inherit; font-size: 0.9rem; }
+    #copy-sku:hover { opacity: 0.9; }
+    #copy-sku:focus-visible { outline: 2px solid var(--gold-contrast); outline-offset: -4px; box-shadow: 0 0 0 2px var(--gold); }
+    footer { border-top: 1px solid var(--gold); font-size: 0.9rem; opacity: 0.8; margin-top: 4rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <header>
+    <h1>Crown-shine</h1>
+    <div class="search-container">
+      <label for="search" class="visually-hidden">Search collection</label>
+      <input type="search" id="search" placeholder="Search collection..." aria-keyshortcuts="/">
+      <div class="search-hint" id="hint"><kbd>/</kbd></div>
+      <button id="clear" aria-label="Clear search">✕</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <h2>Exquisite Brilliance</h2>
+    <p>Welcome to Crown-shine, where timeless elegance meets master craftsmanship. Discover our curated collection of fine jewellery designed to illuminate your most precious moments.</p>
+    <section id="featured">
+      <div>
+        <h3>The Aurelia Diamond Ring</h3>
+        <p>Ref: <strong id="sku">AUR-750-D</strong></p>
+      </div>
+      <div>
+        <button id="copy-sku" aria-label="Copy reference code AUR-750-D" onclick="copySku()">Copy SKU</button>
+        <span id="copy-status" aria-live="polite" class="visually-hidden"></span>
+      </div>
+    </section>
+  </main>
+  <footer><p>&copy; 2026 Crown-shine. High-end Jewellery & Timepieces.</p></footer>
+  <script>
+    const s = document.getElementById('search'), c = document.getElementById('clear'), h = document.getElementById('hint');
+    document.addEventListener('keydown', (e) => { if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && !document.activeElement.isContentEditable) { e.preventDefault(); s.focus(); } });
+    s.oninput = () => { const v = s.value; c.style.display = v ? 'block' : 'none'; if (v) h.style.display = 'none'; else if (document.activeElement !== s) h.style.display = 'block'; };
+    s.onfocus = () => { h.style.display = 'none'; }; s.onblur = () => { if (!s.value) h.style.display = 'block'; }; c.onclick = () => { s.value = ''; s.focus(); c.style.display = 'none'; h.style.display = 'none'; };
+    let cpT;
+    function copySku() {
+      navigator.clipboard.writeText(document.getElementById('sku').innerText).then(() => {
+        const btn = document.getElementById('copy-sku'), status = document.getElementById('copy-status');
+        btn.innerText = 'Copied!'; status.innerText = 'SKU copied to clipboard';
+        clearTimeout(cpT); cpT = setTimeout(() => { btn.innerText = 'Copy SKU'; status.innerText = ''; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
