@@ -1,0 +1,29 @@
+# Palette Journal - Crown-shine
+
+## 2026-07-15 - [Initial Foundation]
+**Learning:** For a premium brand like Crown-shine, an accessible foundation (skip-link, semantic landmarks, dark mode) must be established early to ensure a high-end experience that remains inclusive.
+**Action:** Prioritize semantic structure and keyboard accessibility in the initial bootstrap of skeletal repositories.
+
+## 2026-07-22 - [Contrast-Compliant High-End Transitions]
+**Learning:** High-contrast designs must remain accessible across dynamic system-preference themes. Using a dynamic contrast variable paired with smooth slide-down focus transitions ensures screen-reader and visual users receive premium, context-specific focus feedback without layout jank.
+**Action:** Implement adaptive focus states and smooth keyboard-only skip-link transitions to keep interactions elegant and fully compliant with contrast standards.
+
+## 2026-07-25 - [Accessible Reference Copying]
+**Learning:** High-end jewelry shoppers frequently need to note down SKU/Reference codes to inquire with store staff. Providing a clear visual copy action with dynamic status updates and an `aria-live="polite"` region ensures the operation is seamless for both keyboard, visual, and screen-reader users without disorienting the context.
+**Action:** Implement accessible copy-to-clipboard functionality with a clear transition, explicit focus states, and dual screen-reader/visual status announcements for all product identifiers.
+
+## 2026-07-28 - [Accessible Newsletter Subscription Feedback]
+**Learning:** High-frequency visual states in brand newsletter forms (like disabling inputs and modifying button labels to 'Joining...' or 'Joined!') can disorient screen-reader users if not accompanied by an explicit `aria-live` region. Restoring normal button text and clear visual status indicators without jarring layout jumps is essential to maintain a premium feel.
+**Action:** Use an `aria-live="polite"` element paired with dynamic assistive state changes to make form submission and success notifications clear, accessible, and elegant.
+
+## 2026-08-01 - [Real-Time Form Validation and High-Contrast Accessibility]
+**Learning:** Instantly informing users when form fields are malformed improves the UX dramatically, but high-contrast design demands that error states be perfectly WCAG AA compliant (using dynamic contrast colors like `#dc3545` for light and `#ff6b6b` for dark). Linking these inputs to descriptive announcements via `aria-describedby` and `aria-live="polite"` ensures standard screen reader compatibility while preserving a clean, luxurious interface.
+**Action:** When implementing real-time email verification, pair input fields with high-contrast borders and an dynamic `aria-live` polite feedback node to inform all users.
+
+## 2026-08-03 - [Focusable Unavailable Elements for Newsletter Subscription]
+**Learning:** Disabling buttons with the native HTML `disabled` attribute removes them from the tab order, which prevents keyboard and screen-reader users from discovering them. Using `aria-disabled="true"` keeps unavailable elements focusable and discoverable, allowing users navigating via keyboard to fully explore form control layouts and find status badges explaining why an action is blocked.
+**Action:** Transition form submission buttons from native `disabled` attributes to `aria-disabled="true"` to improve layout discoverability, pairing them with clear, accessible status badges.
+
+## 2026-08-05 - [Manual Theme Overrides with System Matching]
+**Learning:** Users with manual aesthetic preferences often want to override system theme settings. When introducing manual theme overrides, keeping theme styles cleanly mapped via CSS custom variables dynamically driven by both media queries and `[data-theme]` selectors maintains consistency. Additionally, utilizing an accessible toggle button with dynamic `aria-label` values and proper emoji visual role tags ensures screen reader users are notified of state changes seamlessly.
+**Action:** Always map overrides using data attributes on the HTML node, preserve manual preferences in localStorage, and dynamically update all ARIA states on toggle.
