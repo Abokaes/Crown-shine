@@ -1,3 +1,4 @@
+<img width="1080" height="1726" alt="IMG_٢٠٢٦٠٤٢٣_٠٧٢٧٢٠" src="https://github.com/user-attachments/assets/7ea802ee-4771-4daa-bb83-8781a6174434" />
 # Crown-shine
 
 A premium, highly accessible e-commerce landing page for luxury jewellery.
