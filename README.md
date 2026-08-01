@@ -1,6 +1,8 @@
 <img width="1080" height="1726" alt="IMG_٢٠٢٦٠٤٢٣_٠٧٢٧٢٠" src="https://github.com/user-attachments/assets/7ea802ee-4771-4daa-bb83-8781a6174434" />
 # Crown-shine
 
+[![Codacy Badge](https://api.codacy.com/project/badge/Grade/b337bec9ace44da6bbd405a7bbbe6f64)](https://app.codacy.com/gh/Abokaes/Crown-shine?utm_source=github.com&utm_medium=referral&utm_content=Abokaes/Crown-shine&utm_campaign=Badge_Grade)
+
 A premium, highly accessible e-commerce landing page for luxury jewellery.
 
 ## Features
