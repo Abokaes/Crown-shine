@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#826511" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#d4af37" media="(prefers-color-scheme: dark)">
+  <title>Crown-shine | Exquisite Jewellery</title>
+  <style>
+    :root { color-scheme: light dark; --gold: #826511; --gold-light: #d4af37; --text: #1a1a1a; --bg: #fff; --border: #ccc; }
+    @media (prefers-color-scheme: dark) { :root { --gold: var(--gold-light); --text: #f0f0f0; --bg: #121212; --border: #444; } }
+    body { font-family: system-ui, sans-serif; line-height: 1.6; margin: 0; padding: 0 1rem; color: var(--text); background: var(--bg); }
+    .container { max-width: 800px; margin: 0 auto; }
+    .skip-link { position: absolute; top: -3rem; left: 1rem; z-index: 100; background: var(--gold); color: #fff; padding: .5rem 1rem; text-decoration: none; transition: top .2s; }
+    .skip-link:focus-visible { top: 1rem; }
+    header, footer { padding: 2rem 0; border-bottom: 1px solid var(--border); }
+    footer { border-top: 1px solid var(--border); border-bottom: none; margin-top: 4rem; font-size: .9rem; }
+    h1, h2 { color: var(--gold); }
+    main:focus { outline: none; }
+    a:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div class="container">
+    <header><h1>Crown-shine</h1></header>
+    <main id="main" tabindex="-1">
+      <h2>Elegance in Every Detail</h2>
+      <p>Welcome to Crown-shine. We provide premium, water-resistant, and tarnish-free jewellery crafted for lasting beauty.</p>
+    </main>
+    <footer><p>&copy; 2024 Crown-shine Jewellery. All rights reserved.</p></footer>
+  </div>
+</body>
+</html>
