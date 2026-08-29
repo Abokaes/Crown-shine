@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crown-shine</title>
+  <style>
+    :root { color-scheme: light dark; --gold: #d4af37; }
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 1rem; }
+    .skip { position: absolute; left: -9999px; }
+    .skip:focus { left: 50%; top: 0; background: var(--gold); padding: 0.5rem; }
+    header { border-bottom: 2px solid var(--gold); margin-bottom: 2rem; }
+    .info { background: rgba(212, 175, 55, 0.1); padding: 1rem; border-radius: 8px; display: flex; align-items: center; justify-content: space-between; }
+    .copy { background: var(--gold); border: none; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; font-weight: bold; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header><h1><span role="img" aria-label="Crown">👑</span> Crown-shine</h1></header>
+  <main id="main" tabindex="-1">
+    <div class="info">
+      <span>Project ID: <code id="id">CS-2025</code></span>
+      <button id="btn" class="copy" aria-describedby="status">Copy ID</button>
+    </div>
+    <div id="status" class="sr-only" aria-live="polite"></div>
+  </main>
+  <script>
+    const b = document.getElementById('btn'), s = document.getElementById('status'), i = document.getElementById('id').innerText;
+    let t;
+    b.onclick = async () => {
+      await navigator.clipboard.writeText(i);
+      if (t) clearTimeout(t);
+      b.innerText = 'Copied!'; s.innerText = 'Copied to clipboard';
+      t = setTimeout(() => { b.innerText = 'Copy ID'; s.innerText = ''; }, 2000);
+    };
+  </script>
+</body>
+</html>
