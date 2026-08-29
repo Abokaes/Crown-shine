@@ -1,0 +1,3 @@
+## 2024-07-11 - Accessible Foundation Pattern
+**Learning:** Establishing a semantic foundation with a "Skip to content" link and adaptive theme colors significantly improves the baseline accessibility and micro-UX. When using brand colors for interactive elements like skip links, ensure text contrast is maintained across both light and dark modes by dynamically adjusting the foreground color (e.g., switching to dark text on gold backgrounds in dark mode).
+**Action:** Always verify WCAG AA contrast (4.5:1) for all theme states, especially for high-utility accessibility features like skip links. Use CSS variables to handle these state changes cleanly.
