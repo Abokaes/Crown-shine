@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#826511" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#d4af37" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <title>Crown-shine | Premium Jewellery</title>
+  <style>
+    :root { color-scheme: light dark; --gold: #826511; --gold-contrast: #fff; --shadow: rgba(130, 101, 17, 0.3); --bg: #fff; --text: #111; --err: #dc3545; --err-shadow: rgba(220, 53, 69, 0.15); }
+    @media (prefers-color-scheme: dark) { :root { --gold: #d4af37; --gold-contrast: #000; --shadow: rgba(212, 175, 55, 0.3); --bg: #111; --text: #eee; --err: #ff6b6b; --err-shadow: rgba(255, 107, 107, 0.15); } }
+    html[data-theme="light"] { --gold: #826511; --gold-contrast: #fff; --shadow: rgba(130, 101, 17, 0.3); --bg: #fff; --text: #111; --err: #dc3545; --err-shadow: rgba(220, 53, 69, 0.15); }
+    html[data-theme="dark"] { --gold: #d4af37; --gold-contrast: #000; --shadow: rgba(212, 175, 55, 0.3); --bg: #111; --text: #eee; --err: #ff6b6b; --err-shadow: rgba(255, 107, 107, 0.15); }
+    body { font-family: "Playfair Display", serif; background: var(--bg); color: var(--text); margin: 0; line-height: 1.6; }
+    .skip-link { position: absolute; top: -100px; left: 0; background: var(--gold); color: var(--gold-contrast); padding: 0.5rem 1rem; z-index: 100; text-decoration: none; font-weight: bold; transition: top 0.2s ease; }
+    .skip-link:focus { top: 0; outline: 2px solid var(--gold-contrast); outline-offset: -4px; }
+    header, main, footer { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    header { position: relative; }
+    #theme-toggle { position: absolute; right: 2rem; top: 2rem; background: transparent; border: 1px solid var(--gold); color: var(--text); padding: 0.4rem 0.8rem; border-radius: 4px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: background 0.2s; font-family: inherit; font-size: 0.9rem; }
+    #theme-toggle:hover { background: var(--shadow); }
+    #theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    main:focus { outline: none; }
+    main:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+    h1 { color: var(--gold); margin: 0 0 1rem; font-size: 2.5rem; letter-spacing: 0.1rem; }
+    .search-container { position: relative; margin-bottom: 2rem; }
+    input[type="search"] { width: 100%; padding: 0.8rem 3rem 0.8rem 1rem; border: 1px solid var(--gold); background: transparent; color: inherit; font-family: inherit; font-size: 1rem; box-sizing: border-box; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+    input[type="search"]:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 8px var(--shadow); }
+    input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+    .search-hint { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); pointer-events: none; opacity: 0.6; }
+    kbd { border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; font-family: sans-serif; font-size: 0.8rem; }
+    #clear { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); border: none; background: transparent; color: inherit; cursor: pointer; display: none; padding: 0.2rem; font-size: 1.1rem; }
+    #clear:focus-visible { outline: 2px solid var(--gold); border-radius: 4px; }
+    #featured { border: 1px solid var(--gold); padding: 1.5rem; margin-top: 2rem; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; text-align: left; }
+    #featured div:last-of-type { display: flex; gap: 0.5rem; align-items: center; }
+    #featured h3 { margin: 0; color: var(--gold); font-size: 1.35rem; }
+    #featured p { margin: 0.25rem 0 0; font-size: 0.9rem; opacity: 0.8; }
+    #featured strong { font-family: monospace; font-size: 1rem; background: var(--shadow); padding: 2px 6px; border-radius: 3px; }
+    #copy-sku, #wishlist-btn, #newsletter-btn, #share-btn, #add-to-bag-btn { background: var(--gold); color: var(--gold-contrast); border: none; padding: 0.5rem 1.2rem; border-radius: 4px; font-weight: bold; cursor: pointer; transition: opacity 0.2s ease; font-family: inherit; font-size: 0.9rem; }
+    #copy-sku:hover, #wishlist-btn:hover, #newsletter-btn:hover, #share-btn:hover, #add-to-bag-btn:hover { opacity: 0.9; }
+    #copy-sku:focus-visible, #wishlist-btn:focus-visible, #newsletter-btn:focus-visible, #share-btn:focus-visible, #add-to-bag-btn:focus-visible { outline: 2px solid var(--gold-contrast); outline-offset: -4px; box-shadow: 0 0 0 2px var(--gold); }
+    #bag-btn { position: absolute; right: 11.5rem; top: 2rem; background: transparent; border: 1px solid var(--gold); color: var(--text); padding: 0.4rem 0.8rem; border-radius: 4px; font-weight: bold; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; transition: background 0.2s, transform 0.2s ease; font-family: inherit; font-size: 0.9rem; }
+    .bag-count-wrapper { font-family: system-ui, -apple-system, sans-serif; font-variant-numeric: tabular-nums; }
+    #bag-btn:hover { background: var(--shadow); }
+    #bag-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+    .bounce { animation: bounce 0.4s ease; }
+    #newsletter-btn[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+    #newsletter { border: 1px solid var(--gold); padding: 1.5rem; margin-top: 2rem; border-radius: 4px; text-align: center; }
+    #newsletter h3 { margin: 0 0 0.5rem; color: var(--gold); }
+    #newsletter p { margin: 0 0 1rem; font-size: 0.9rem; opacity: 0.8; }
+    .newsletter-form { display: flex; gap: 0.5rem; max-width: 400px; margin: 0 auto; }
+    #newsletter-input { flex: 1; padding: 0.5rem 1rem; border: 1px solid var(--gold); background: transparent; color: inherit; font-family: inherit; border-radius: 4px; }
+    #newsletter-input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    #newsletter-input.error { border-color: var(--err); }
+    #newsletter-input.error:focus-visible { outline-color: var(--err); box-shadow: 0 0 8px var(--err-shadow); }
+    #newsletter-error { display: none; margin-top: 1rem; font-size: 0.85rem; color: var(--err); font-weight: bold; border: 1px solid var(--err); background: var(--err-shadow); padding: 0.5rem; border-radius: 4px; text-align: center; }
+    #newsletter-error:not(:empty) { display: block; }
+    #currency-select, #size-select { background: transparent; color: inherit; border: 1px solid var(--gold); border-radius: 4px; padding: 0.2rem 0.5rem; font-family: inherit; font-size: 0.85rem; cursor: pointer; transition: outline 0.2s ease, box-shadow 0.2s ease; }
+    #currency-select:focus-visible, #size-select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; box-shadow: 0 0 8px var(--shadow); }
+    #currency-select option, #size-select option { background: var(--bg); color: var(--text); }
+    #size-guide-btn { background: transparent; border: 1px solid var(--gold); color: var(--text); border-radius: 4px; padding: 0.2rem 0.5rem; font-family: inherit; font-size: 0.85rem; cursor: pointer; font-weight: bold; transition: background 0.2s, box-shadow 0.2s; }
+    #size-guide-btn:hover { background: var(--shadow); }
+    #size-guide-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    #size-dialog { border: 1px solid var(--gold); background: var(--bg); color: var(--text); border-radius: 8px; padding: 1.5rem; max-width: 300px; width: 90%; box-shadow: 0 8px 24px var(--shadow); box-sizing: border-box; }
+    #size-dialog::backdrop { background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(2px); }
+    .dialog-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid var(--gold); padding-bottom: 0.5rem; }
+    .dialog-header h3 { margin: 0; color: var(--gold); }
+    #close-dialog { background: transparent; border: none; color: inherit; cursor: pointer; font-size: 1.2rem; padding: 0.2rem; transition: transform 0.2s; }
+    #close-dialog:hover { transform: scale(1.1); }
+    #close-dialog:focus-visible { outline: 2px solid var(--gold); border-radius: 4px; }
+    #size-dialog table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; }
+    #size-dialog th { color: var(--gold); border-bottom: 2px solid var(--gold); padding: 0.5rem; }
+    #size-dialog td { padding: 0.5rem; border-bottom: 1px solid var(--shadow); }
+    #size-dialog tbody tr { cursor: pointer; transition: background 0.2s ease, outline 0.2s ease; border-radius: 4px; }
+    #size-dialog tbody tr:hover { background: var(--shadow); }
+    #size-dialog tbody tr:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; background: var(--shadow); }
+    #gift-wrap { width: 100%; border-top: 1px dashed var(--gold); margin-top: 1.5rem; padding-top: 1.5rem; }
+    #gift-toggle { display: flex; align-items: center; gap: 0.5rem; font-weight: bold; cursor: pointer; }
+    #gift-toggle input { cursor: pointer; accent-color: var(--gold); width: 1.1rem; height: 1.1rem; }
+    #gift-msg-wrap { display: none; margin-top: 1rem; flex-direction: column; gap: 0.5rem; }
+    #gift-msg { width: 100%; height: 60px; padding: 0.5rem; border: 1px solid var(--gold); background: transparent; color: inherit; font-family: inherit; border-radius: 4px; box-sizing: border-box; resize: none; }
+    #gift-msg:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    #gift-char-count { font-size: 0.85rem; opacity: 0.8; text-align: right; }
+    footer { border-top: 1px solid var(--gold); font-size: 0.9rem; opacity: 0.8; margin-top: 4rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    #toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--gold); color: var(--gold-contrast); padding: 0.8rem 1.6rem; border-radius: 4px; font-weight: bold; box-shadow: 0 4px 12px var(--shadow); opacity: 0; transition: transform 0.3s ease, opacity 0.3s ease; z-index: 1000; font-size: 0.95rem; text-align: center; pointer-events: none; }
+    #toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .product-info-details { margin-top: 1.5rem; border-top: 1px dashed var(--gold); padding-top: 1.5rem; width: 100%; display: flex; flex-direction: column; gap: 1rem; }
+    .product-info-details details { border: 1px solid var(--gold); border-radius: 4px; background: transparent; transition: background 0.2s; }
+    .product-info-details details[open] { background: var(--shadow); }
+    .product-info-details summary { padding: 0.8rem 1rem; font-weight: bold; cursor: pointer; color: var(--gold); display: flex; justify-content: space-between; align-items: center; list-style: none; user-select: none; }
+    .product-info-details summary::-webkit-details-marker { display: none; }
+    .product-info-details summary::after { content: '▼'; font-size: 0.8rem; transition: transform 0.3s ease; display: inline-block; color: var(--text); }
+    .product-info-details details[open] summary::after { transform: rotate(180deg); }
+    .product-info-details summary:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+    .product-info-details .details-content { padding: 0.5rem 1rem 1rem; font-size: 0.9rem; opacity: 0.9; border-top: 1px dashed var(--shadow); }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to main content</a>
+  <div id="promo-banner" style="background: var(--gold); color: var(--gold-contrast); padding: 0.5rem 2rem; text-align: center; font-size: 0.9rem; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 0.5rem; position: relative; transition: opacity 0.3s ease;">
+    <span>✨ Atelier VIP Invitation: Use code <strong id="promo-code" style="font-family: monospace; background: rgba(0,0,0,0.15); padding: 2px 4px; border-radius: 2px;">AURELIA</strong></span>
+    <button id="copy-promo" style="background: var(--gold-contrast); color: var(--gold); border: none; padding: 0.2rem 0.6rem; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 0.8rem; font-family: inherit; margin-left: 0.5rem;" onclick="copyPromo()" aria-label="Copy VIP promotion code AURELIA">Copy Code</button>
+    <button id="dismiss-promo" style="background: transparent; color: inherit; border: none; cursor: pointer; font-size: 1.1rem; padding: 0.2rem; position: absolute; right: 1rem;" onclick="dismissPromo()" aria-label="Dismiss invitation banner">✕</button>
+  </div>
+  <header>
+    <button id="theme-toggle" aria-label="Switch to dark theme">
+      <span id="theme-icon" role="img" aria-label="Sun emoji">☀️</span>
+      <span id="theme-text">Light Mode</span>
+    </button>
+    <button id="bag-btn" aria-label="Shopping bag containing 0 items" onclick="viewBag()">
+      <span role="img" aria-hidden="true">👜</span> Bag <span class="bag-count-wrapper">(<span id="bag-count">0</span>)</span>
+    </button>
+    <h1>Crown-shine</h1>
+    <div class="search-container">
+      <label for="search" class="visually-hidden">Search collection</label>
+      <input type="search" id="search" placeholder="Search collection..." aria-keyshortcuts="/">
+      <div class="search-hint" id="hint"><kbd>/</kbd></div>
+      <button id="clear" aria-label="Clear search">✕</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <h2>Exquisite Brilliance</h2>
+    <p>Welcome to Crown-shine, where timeless elegance meets master craftsmanship. Discover our curated collection of fine jewellery designed to illuminate your most precious moments.</p>
+    <div id="search-empty" aria-live="polite" style="display: none; border: 1px dashed var(--gold); padding: 2rem; text-align: center; border-radius: 4px; margin-top: 2rem; font-style: italic; opacity: 0.8;">
+      No boutique items match <strong id="search-query-text"></strong>.<br>
+      Try searching for <a href="#" id="search-link-diamond" style="color: var(--gold); text-decoration: underline; font-weight: bold;">Diamond</a> or <a href="#" id="search-link-ring" style="color: var(--gold); text-decoration: underline; font-weight: bold;">Ring</a>.
+    </div>
+    <section id="featured">
+      <div>
+        <h3>The Aurelia Diamond Ring</h3>
+        <p>Ref: <strong id="sku">AUR-750-D</strong></p>
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; flex-wrap: wrap;">
+          <span id="price" style="font-size: 1.15rem; font-weight: bold; color: var(--text);"></span>
+          <label for="currency-select" class="visually-hidden">Select currency</label>
+          <select id="currency-select" onchange="changeCurrency()">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+          </select>
+          <label for="metal-select" style="font-size: 0.85rem; font-weight: bold; margin-left: 0.5rem; color: var(--gold);">Metal:</label>
+          <select id="metal-select" onchange="changeMetal()">
+            <option value="YG" selected>18K Yellow Gold</option>
+            <option value="RG">18K Rose Gold</option>
+            <option value="PT">Platinum 950</option>
+          </select>
+          <label for="size-select" style="font-size: 0.85rem; font-weight: bold; margin-left: 0.5rem; color: var(--gold);">Size:</label>
+          <select id="size-select" onchange="changeSize()">
+            <option value="US 5">US 5 (15.7mm)</option>
+            <option value="US 6">US 6 (16.5mm)</option>
+            <option value="US 7" selected>US 7 (17.3mm)</option>
+            <option value="US 8">US 8 (18.1mm)</option>
+          </select>
+          <span id="size-guide" aria-live="polite" style="font-size: 0.85rem; opacity: 0.8; font-style: italic; margin-left: 0.25rem;">(17.3mm inner diameter)</span>
+          <button id="size-guide-btn" type="button" aria-label="Open ring size conversion guide">📏 Guide</button>
+        </div>
+      </div>
+      <div>
+        <button id="add-to-bag-btn" onclick="addToBag()">Add to Bag</button>
+        <button id="wishlist-btn" aria-pressed="false" aria-label="Add The Aurelia Diamond Ring to wishlist" onclick="toggleWishlist()">
+          <span id="wishlist-icon" role="img" aria-hidden="true">♡</span> <span id="wishlist-text">Wishlist</span>
+        </button>
+        <button id="copy-sku" aria-label="Copy reference code AUR-750-D" onclick="copySku()">Copy SKU</button>
+        <button id="share-btn" aria-label="Share link to The Aurelia Diamond Ring" onclick="shareProduct()">Share</button>
+        <span id="copy-status" aria-live="polite" class="visually-hidden"></span>
+      </div>
+      <section id="gift-wrap">
+        <label id="gift-toggle">
+          <input type="checkbox" id="gift-checkbox" onchange="toggleGiftWrap()">
+          <span>🎁 Complimentary Gift Wrapping</span>
+        </label>
+        <div id="gift-msg-wrap">
+          <label for="gift-msg" class="visually-hidden">Gift Message (optional, 150 characters max)</label>
+          <textarea id="gift-msg" placeholder="Add a graceful gift message..." maxlength="150" oninput="updateCharCount()"></textarea>
+          <div id="gift-char-count">150 characters remaining</div>
+          <span id="gift-sr-count" class="visually-hidden" aria-live="polite"></span>
+        </div>
+      </section>
+      <section class="product-info-details">
+        <details id="details-care">
+          <summary>✨ Product Care & Craftsmanship</summary>
+          <div class="details-content">
+            <p>Every Crown-shine piece is crafted with meticulous attention to detail. To maintain the exquisite brilliance of your Aurelia Diamond Ring:</p>
+            <ul>
+              <li>Avoid contact with perfumes, household cleaners, and cosmetic products.</li>
+              <li>Clean regularly using warm soapy water and a soft-bristled brush.</li>
+              <li>Store individually in its original protective case to prevent surface abrasions.</li>
+            </ul>
+          </div>
+        </details>
+        <details id="details-shipping">
+          <summary>📦 Complimentary Shipping & Returns</summary>
+          <div class="details-content">
+            <p>We provide complimentary secure courier shipping and signature-required delivery on all orders worldwide.</p>
+            <ul>
+              <li><strong>Secure Shipping:</strong> Fully insured, trackable delivery within 3-5 business days.</li>
+              <li><strong>Graceful Returns:</strong> Extended 30-day return policy in original, unaltered condition.</li>
+              <li><strong>Gift Packing:</strong> Each order arrives in a signature luxurious Crown-shine lacquer gift box.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </section>
+    <section id="newsletter">
+      <h3>Join the Atelier Circle</h3>
+      <p>Receive private invitations, exclusive previews, and jewelry care insights.</p>
+      <form class="newsletter-form" onsubmit="subscribe(event)">
+        <label for="newsletter-input" class="visually-hidden">Email Address</label>
+        <input type="email" id="newsletter-input" required placeholder="Enter your email..." aria-describedby="newsletter-error">
+        <button id="newsletter-btn" type="submit">Subscribe</button>
+      </form>
+      <div id="newsletter-error" aria-live="polite"></div>
+      <span id="newsletter-status" aria-live="polite" class="visually-hidden"></span>
+    </section>
+  </main>
+  <footer><p>&copy; 2026 Crown-shine. High-end Jewellery & Timepieces.</p></footer>
+  <dialog id="size-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+      <h3 id="dialog-title">Size Conversion</h3>
+      <button id="close-dialog" aria-label="Close size guide">✕</button>
+    </div>
+    <table>
+      <thead>
+        <tr><th>US Size</th><th>Inner Diameter</th></tr>
+      </thead>
+      <tbody>
+        <tr tabindex="0" role="button" aria-label="Select US Size 5 (15.7 mm)" data-size="US 5"><td>US 5</td><td>15.7 mm</td></tr>
+        <tr tabindex="0" role="button" aria-label="Select US Size 6 (16.5 mm)" data-size="US 6"><td>US 6</td><td>16.5 mm</td></tr>
+        <tr tabindex="0" role="button" aria-label="Select US Size 7 (17.3 mm)" data-size="US 7"><td>US 7</td><td>17.3 mm</td></tr>
+        <tr tabindex="0" role="button" aria-label="Select US Size 8 (18.1 mm)" data-size="US 8"><td>US 8</td><td>18.1 mm</td></tr>
+      </tbody>
+    </table>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script>
+    // Performance optimization: Cache frequent DOM element queries globally outside handlers to eliminate repeated tree traversals,
+    // and use .textContent instead of .innerText to avoid synchronous layout recalculations (forced reflows).
+    const toastEl = document.getElementById('toast');
+    const copySkuBtn = document.getElementById('copy-sku');
+    const copyStatusEl = document.getElementById('copy-status');
+    const shareBtn = document.getElementById('share-btn');
+    const newsletterStatusEl = document.getElementById('newsletter-status');
+    const promoBannerEl = document.getElementById('promo-banner');
+    const copyPromoBtn = document.getElementById('copy-promo');
+
+    let toastT;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastT);
+      toastT = setTimeout(() => { toastEl.classList.remove('show'); }, 3000);
+    }
+    // Theme Management Logic
+    const toggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const themeText = document.getElementById('theme-text');
+
+    function getPreferredTheme() {
+      const saved = localStorage.getItem('theme');
+      if (saved) return saved;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+
+      if (theme === 'dark') {
+        themeIcon.textContent = '🌙';
+        themeIcon.setAttribute('aria-label', 'Moon emoji');
+        themeText.textContent = 'Dark Mode';
+        toggleBtn.setAttribute('aria-label', 'Switch to light theme');
+      } else {
+        themeIcon.textContent = '☀️';
+        themeIcon.setAttribute('aria-label', 'Sun emoji');
+        themeText.textContent = 'Light Mode';
+        toggleBtn.setAttribute('aria-label', 'Switch to dark theme');
+      }
+    }
+
+    // Initialize theme state early
+    applyTheme(getPreferredTheme());
+
+    toggleBtn.addEventListener('click', () => {
+      const current = document.documentElement.getAttribute('data-theme') || getPreferredTheme();
+      applyTheme(current === 'dark' ? 'light' : 'dark');
+    });
+
+    // Listen to OS changes dynamically if no override is set
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
+    });
+
+    const s = document.getElementById('search'), c = document.getElementById('clear'), h = document.getElementById('hint');
+    const feat = document.getElementById('featured'), empty = document.getElementById('search-empty'), featH3 = feat ? feat.querySelector('h3') : null, skuDisplayRef = document.getElementById('sku');
+    document.addEventListener('keydown', (e) => { if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName) && !document.activeElement.isContentEditable) { e.preventDefault(); s.focus(); } });
+    s.addEventListener('keydown', (e) => { if (e.key === 'Escape') { s.value = ''; s.oninput(); s.blur(); } });
+
+    const searchQueryText = document.getElementById('search-query-text');
+    const searchLinkDiamond = document.getElementById('search-link-diamond');
+    const searchLinkRing = document.getElementById('search-link-ring');
+
+    if (searchLinkDiamond) {
+      searchLinkDiamond.onclick = (e) => { e.preventDefault(); s.value = 'Diamond'; s.oninput(); s.focus(); };
+    }
+    if (searchLinkRing) {
+      searchLinkRing.onclick = (e) => { e.preventDefault(); s.value = 'Ring'; s.oninput(); s.focus(); };
+    }
+
+    // Performance optimization: Cache searchable product text outside handler and guard DOM style writes.
+    // Reading .textContent on every keystroke causes unnecessary tree queries, and unconditional style mutations
+    // force costly DOM style recalculations even when the display state hasn't changed.
+    const cachedSearchTitle = (featH3 ? featH3.textContent : '').toLowerCase();
+    let cachedSearchSku = (skuDisplayRef ? skuDisplayRef.textContent : '').toLowerCase();
+
+    s.oninput = () => {
+      const v = s.value, query = v.trim().toLowerCase();
+
+      // Guard display mutations for clear button and shortcut hint.
+      // Since s is currently receiving input, s is guaranteed to be focused, so hint display is always 'none' when typing.
+      const cDisplay = v ? 'block' : 'none';
+      if (c.style.display !== cDisplay) c.style.display = cDisplay;
+
+      const hDisplay = 'none';
+      if (h.style.display !== hDisplay) h.style.display = hDisplay;
+
+      const isMismatch = query && !cachedSearchTitle.includes(query) && !cachedSearchSku.includes(query);
+      const featDisplay = isMismatch ? 'none' : 'flex';
+      const emptyDisplay = isMismatch ? 'block' : 'none';
+
+      // Guard display mutations for featured product section and search empty state
+      if (feat.style.display !== featDisplay) feat.style.display = featDisplay;
+      if (empty.style.display !== emptyDisplay) empty.style.display = emptyDisplay;
+
+      if (searchQueryText) {
+        const nextQueryText = isMismatch ? `"${v}"` : '';
+        if (searchQueryText.textContent !== nextQueryText) searchQueryText.textContent = nextQueryText;
+      }
+    };
+    s.onfocus = () => { h.style.display = 'none'; };
+    s.onblur = () => { if (!s.value) h.style.display = 'block'; };
+    c.onclick = () => { s.value = ''; s.oninput(); s.focus(); };
+    const wBtn = document.getElementById('wishlist-btn'), wIcon = document.getElementById('wishlist-icon'), wText = document.getElementById('wishlist-text'), cStatus = copyStatusEl;
+
+    // Price rates relative to standard (USD: 4200, EUR: 3850, GBP: 3300)
+    // PT adds premium: 500 USD, 450 EUR, 400 GBP
+    const prices = {
+      YG: { USD: '$4,200', EUR: '€3,850', GBP: '£3,300' },
+      RG: { USD: '$4,200', EUR: '€3,850', GBP: '£3,300' },
+      PT: { USD: '$4,700', EUR: '€4,300', GBP: '£3,700' }
+    };
+    const skuMap = {
+      YG: 'AUR-750-D-YG',
+      RG: 'AUR-750-D-RG',
+      PT: 'AUR-950-D-PT'
+    };
+    const metalNames = {
+      YG: '18K Yellow Gold',
+      RG: '18K Rose Gold',
+      PT: 'Platinum 950'
+    };
+
+    const curSelect = document.getElementById('currency-select');
+    const metalSelect = document.getElementById('metal-select');
+    const priceDisplay = document.getElementById('price');
+    const skuDisplay = document.getElementById('sku');
+
+    function initCurrency() {
+      const savedCur = localStorage.getItem('currency') || 'USD';
+      curSelect.value = savedCur;
+      updatePriceAndSku();
+    }
+
+    function changeCurrency() {
+      const cur = curSelect.value;
+      localStorage.setItem('currency', cur);
+      updatePriceAndSku();
+      const newPrice = prices[metalSelect.value][cur];
+      const msg = `Price updated to ${newPrice} ${cur}`;
+      if (cStatus.textContent !== msg) cStatus.textContent = msg;
+      showToast(msg);
+    }
+
+    function initMetal() {
+      const savedMetal = localStorage.getItem('metal_finish') || 'YG';
+      metalSelect.value = savedMetal;
+      updatePriceAndSku();
+    }
+
+    function changeMetal() {
+      const m = metalSelect.value;
+      localStorage.setItem('metal_finish', m);
+      updatePriceAndSku();
+      updateBagUI();
+      const name = metalNames[m];
+      const msg = `Selected metal: ${name}`;
+      if (cStatus.textContent !== msg) cStatus.textContent = msg;
+      showToast(msg);
+    }
+
+    // Performance optimization: Check current values of DOM text and attributes before assigning to prevent redundant DOM mutations and style recalculations.
+    function updatePriceAndSku() {
+      const m = metalSelect.value;
+      const cur = curSelect.value;
+      const targetPrice = prices[m][cur];
+      if (priceDisplay.textContent !== targetPrice) priceDisplay.textContent = targetPrice;
+      const targetSku = skuMap[m];
+      if (skuDisplay.textContent !== targetSku) skuDisplay.textContent = targetSku;
+      cachedSearchSku = targetSku.toLowerCase();
+      const isWishlisted = localStorage.getItem(`wishlist_${targetSku}`) === 'true';
+      const targetPressed = isWishlisted ? 'true' : 'false';
+      if (wBtn.getAttribute('aria-pressed') !== targetPressed) wBtn.setAttribute('aria-pressed', targetPressed);
+      const name = metalNames[m];
+      const targetLabel = isWishlisted ? `Remove The Aurelia Diamond Ring (${name}) from wishlist` : `Add The Aurelia Diamond Ring (${name}) to wishlist`;
+      if (wBtn.getAttribute('aria-label') !== targetLabel) wBtn.setAttribute('aria-label', targetLabel);
+      const targetIcon = isWishlisted ? '♥' : '♡';
+      if (wIcon.textContent !== targetIcon) wIcon.textContent = targetIcon;
+      const targetText = isWishlisted ? 'Wishlisted' : 'Wishlist';
+      if (wText.textContent !== targetText) wText.textContent = targetText;
+    }
+
+    const sizeSelect = document.getElementById('size-select');
+    const sizeGuide = document.getElementById('size-guide');
+    const sizeDetails = {
+      'US 5': '15.7mm',
+      'US 6': '16.5mm',
+      'US 7': '17.3mm',
+      'US 8': '18.1mm'
+    };
+
+    function initSize() {
+      const savedSize = localStorage.getItem('ring_size') || 'US 7';
+      sizeSelect.value = savedSize;
+      const targetGuide = `(${sizeDetails[savedSize]} inner diameter)`;
+      if (sizeGuide.textContent !== targetGuide) sizeGuide.textContent = targetGuide;
+    }
+
+    function changeSize() {
+      const size = sizeSelect.value;
+      const diameter = sizeDetails[size];
+      const targetGuide = `(${diameter} inner diameter)`;
+      if (sizeGuide.textContent !== targetGuide) sizeGuide.textContent = targetGuide;
+      localStorage.setItem('ring_size', size);
+      const msg = `Selected ring size: ${size} (${diameter})`;
+      if (cStatus.textContent !== msg) cStatus.textContent = msg;
+      showToast(msg);
+      updateBagUI();
+    }
+
+    const sGuideBtn = document.getElementById('size-guide-btn');
+    const sDialog = document.getElementById('size-dialog');
+    const sCloseBtn = document.getElementById('close-dialog');
+
+    sGuideBtn.addEventListener('click', () => {
+      sDialog.showModal();
+    });
+
+    sCloseBtn.addEventListener('click', () => {
+      sDialog.close();
+      sGuideBtn.focus();
+    });
+
+    sDialog.querySelectorAll('tbody tr').forEach(row => {
+      const selectSize = () => {
+        const size = row.getAttribute('data-size');
+        sizeSelect.value = size;
+        changeSize();
+        sDialog.close();
+        sGuideBtn.focus();
+      };
+      row.addEventListener('click', selectSize);
+      row.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          selectSize();
+        }
+      });
+    });
+
+    // Performance optimization: Guard backdrop click check with e.target === sDialog to avoid calling
+    // .getBoundingClientRect() (which triggers forced synchronous layout reflows) on clicks inside the dialog content.
+    sDialog.addEventListener('click', (e) => {
+      if (e.target !== sDialog) return;
+      const rect = sDialog.getBoundingClientRect();
+      const inDialog = (
+        rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+        rect.left <= e.clientX && e.clientX <= rect.left + rect.width
+      );
+      if (!inDialog) {
+        sDialog.close();
+        sGuideBtn.focus();
+      }
+    });
+
+    sDialog.addEventListener('cancel', () => {
+      sGuideBtn.focus();
+    });
+
+    function initWishlist() {
+      const m = metalSelect.value;
+      const sku = skuMap[m];
+      const name = metalNames[m];
+      const isWishlisted = localStorage.getItem(`wishlist_${sku}`) === 'true';
+      wBtn.setAttribute('aria-pressed', isWishlisted ? 'true' : 'false');
+      wBtn.setAttribute('aria-label', isWishlisted ? `Remove The Aurelia Diamond Ring (${name}) from wishlist` : `Add The Aurelia Diamond Ring (${name}) to wishlist`);
+      wIcon.textContent = isWishlisted ? '♥' : '♡';
+      wText.textContent = isWishlisted ? 'Wishlisted' : 'Wishlist';
+    }
+
+    initMetal();
+    initWishlist();
+    initCurrency();
+    initSize();
+
+    function toggleWishlist() {
+      const m = metalSelect.value;
+      const sku = skuMap[m];
+      const name = metalNames[m];
+      const currentlyPressed = wBtn.getAttribute('aria-pressed') === 'true';
+      const newState = !currentlyPressed;
+      wBtn.setAttribute('aria-pressed', newState ? 'true' : 'false');
+      wBtn.setAttribute('aria-label', newState ? `Remove The Aurelia Diamond Ring (${name}) from wishlist` : `Add The Aurelia Diamond Ring (${name}) to wishlist`);
+      wIcon.textContent = newState ? '♥' : '♡';
+      wText.textContent = newState ? 'Wishlisted' : 'Wishlist';
+      localStorage.setItem(`wishlist_${sku}`, newState ? 'true' : 'false');
+      const msg = newState ? 'Added to Wishlist' : 'Removed from Wishlist';
+      cStatus.textContent = newState ? `Added The Aurelia Diamond Ring (${name}) to wishlist` : `Removed The Aurelia Diamond Ring (${name}) from wishlist`;
+      showToast(msg);
+    }
+
+    let cpT;
+    function copySku() {
+      navigator.clipboard.writeText(skuDisplay.textContent).then(() => {
+        copySkuBtn.textContent = 'Copied!';
+        copyStatusEl.textContent = 'SKU copied to clipboard';
+        showToast('SKU copied to clipboard!');
+        clearTimeout(cpT);
+        cpT = setTimeout(() => { copySkuBtn.textContent = 'Copy SKU'; copyStatusEl.textContent = ''; }, 2000);
+      });
+    }
+
+    let shT;
+    function shareProduct() {
+      const title = 'Crown-shine | Premium Jewellery';
+      const text = 'Discover The Aurelia Diamond Ring at Crown-shine.';
+      const url = window.location.href;
+
+      if (navigator.share) {
+        navigator.share({ title, text, url })
+          .then(() => {
+            copyStatusEl.textContent = 'Product shared successfully';
+            showToast('Boutique shared successfully!');
+          })
+          .catch((err) => {
+            // If sharing gets cancelled or fails, fallback to clipboard cleanly
+            if (err.name !== 'AbortError') {
+              fallbackShare();
+            }
+          });
+      } else {
+        fallbackShare();
+      }
+
+      function fallbackShare() {
+        navigator.clipboard.writeText(url).then(() => {
+          shareBtn.textContent = 'Link Copied!';
+          copyStatusEl.textContent = 'Boutique link copied to clipboard';
+          showToast('Link copied to clipboard!');
+          clearTimeout(shT);
+          shT = setTimeout(() => {
+            shareBtn.textContent = 'Share';
+            copyStatusEl.textContent = '';
+          }, 2000);
+        });
+      }
+    }
+    const nInput = document.getElementById('newsletter-input'), nBtn = document.getElementById('newsletter-btn'), nErr = document.getElementById('newsletter-error');
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    // Performance optimization: Use .textContent instead of .innerText to prevent layout thrashing (forced reflows)
+    // and skip redundant DOM updates (classList/attributes/textContent) when validation state does not change during typing.
+    let lastValidState = null;
+    function validateEmail() {
+      const val = nInput.value;
+      if (!val) {
+        if (lastValidState !== 'empty') {
+          nInput.classList.remove('error');
+          nErr.textContent = '';
+          nBtn.removeAttribute('aria-disabled');
+          nBtn.removeAttribute('aria-describedby');
+          lastValidState = 'empty';
+        }
+        return true;
+      }
+      const isValid = emailRegex.test(val);
+      if (!isValid) {
+        if (lastValidState !== 'invalid') {
+          nInput.classList.add('error');
+          nErr.textContent = 'Please enter a valid email address (e.g., name@domain.com).';
+          nBtn.setAttribute('aria-disabled', 'true');
+          nBtn.setAttribute('aria-describedby', 'newsletter-error');
+          lastValidState = 'invalid';
+        }
+        return false;
+      } else {
+        if (lastValidState !== 'valid') {
+          nInput.classList.remove('error');
+          nErr.textContent = '';
+          nBtn.removeAttribute('aria-disabled');
+          nBtn.removeAttribute('aria-describedby');
+          lastValidState = 'valid';
+        }
+        return true;
+      }
+    }
+    nInput.addEventListener('input', validateEmail);
+
+    let subT;
+    function subscribe(e) {
+      e.preventDefault();
+      if (nBtn.getAttribute('aria-disabled') === 'true') return;
+      if (!validateEmail()) return;
+      nBtn.setAttribute('aria-disabled', 'true'); nBtn.textContent = 'Joining...';
+      clearTimeout(subT);
+      subT = setTimeout(() => {
+        nBtn.textContent = 'Joined!';
+        newsletterStatusEl.textContent = 'Successfully subscribed to the Atelier newsletter.';
+        showToast('Subscribed to the Atelier newsletter!');
+        nInput.value = '';
+        setTimeout(() => { nBtn.removeAttribute('aria-disabled'); nBtn.textContent = 'Subscribe'; newsletterStatusEl.textContent = ''; }, 3000);
+      }, 1000);
+    }
+
+    const gCheck = document.getElementById('gift-checkbox'), gWrap = document.getElementById('gift-msg-wrap'), gMsg = document.getElementById('gift-msg'), gCount = document.getElementById('gift-char-count'), gSr = document.getElementById('gift-sr-count');
+    let giftStoreTimeout;
+    function initGiftWrap() {
+      const active = localStorage.getItem('gift_wrap_active') === 'true';
+      gCheck.checked = active; gWrap.style.display = active ? 'flex' : 'none';
+      gMsg.value = localStorage.getItem('gift_wrap_message') || '';
+      updateCharCount(true);
+    }
+    function toggleGiftWrap() {
+      const active = gCheck.checked; gWrap.style.display = active ? 'flex' : 'none';
+      localStorage.setItem('gift_wrap_active', active);
+      if (active) { gMsg.focus(); } else { gMsg.value = ''; clearTimeout(giftStoreTimeout); localStorage.removeItem('gift_wrap_message'); }
+      updateCharCount(true);
+    }
+    // Performance optimization: Use .textContent instead of .innerText to avoid layout-thrashing synchronous reflows on high-frequency input events.
+    // Debounce localStorage.setItem to eliminate main-thread storage I/O stalls during rapid typing, and guard gSr.textContent updates to avoid unnecessary DOM mutations.
+    function updateCharCount(init = false) {
+      const len = gMsg.value.length, rem = 150 - len;
+      gCount.textContent = `${rem} character${rem === 1 ? '' : 's'} remaining`;
+      if (!init) {
+        clearTimeout(giftStoreTimeout);
+        giftStoreTimeout = setTimeout(() => {
+          localStorage.setItem('gift_wrap_message', gMsg.value);
+        }, 200);
+        const targetSrText = (rem === 100 || rem === 50 || rem === 20 || rem === 10 || rem === 0) ? `${rem} characters remaining.` : '';
+        if (gSr.textContent !== targetSrText) {
+          gSr.textContent = targetSrText;
+        }
+      }
+    }
+    initGiftWrap();
+
+    function initPromo() {
+      if (localStorage.getItem('promo_dismissed') === 'true') {
+        promoBannerEl.style.display = 'none';
+      }
+    }
+    let promoT;
+    function copyPromo() {
+      navigator.clipboard.writeText('AURELIA').then(() => {
+        copyPromoBtn.textContent = 'Copied!';
+        copyStatusEl.textContent = 'Promotion code AURELIA copied to clipboard';
+        showToast('Promo code copied to clipboard!');
+        clearTimeout(promoT); promoT = setTimeout(() => { copyPromoBtn.textContent = 'Copy Code'; copyStatusEl.textContent = ''; }, 2000);
+      });
+    }
+    function dismissPromo() {
+      promoBannerEl.style.display = 'none';
+      localStorage.setItem('promo_dismissed', 'true');
+      copyStatusEl.textContent = 'Invitation banner dismissed';
+      toggleBtn.focus();
+    }
+    initPromo();
+
+    const bagBtn = document.getElementById('bag-btn'), bagCount = document.getElementById('bag-count'), addToBagBtn = document.getElementById('add-to-bag-btn');
+    let bagQty = parseInt(localStorage.getItem('bag_qty') || '0');
+    function updateBagUI() {
+      const targetCount = String(bagQty);
+      if (bagCount.textContent !== targetCount) bagCount.textContent = targetCount;
+      const size = localStorage.getItem('ring_size') || 'US 7';
+      const m = metalSelect.value;
+      const targetLabel = `Shopping bag containing ${bagQty} item${bagQty === 1 ? '' : 's'}`;
+      if (bagBtn.getAttribute('aria-label') !== targetLabel) bagBtn.setAttribute('aria-label', targetLabel);
+      const targetBtnText = bagQty > 0 ? `In Bag (${size}, ${m})` : 'Add to Bag';
+      if (addToBagBtn.textContent !== targetBtnText) addToBagBtn.textContent = targetBtnText;
+    }
+    function addToBag() {
+      bagQty = bagQty > 0 ? 0 : 1;
+      localStorage.setItem('bag_qty', bagQty);
+      updateBagUI();
+      const size = localStorage.getItem('ring_size') || 'US 7';
+      const m = metalSelect.value;
+      const name = metalNames[m];
+      if (bagQty > 0) {
+        bagBtn.classList.add('bounce');
+        setTimeout(() => bagBtn.classList.remove('bounce'), 400);
+        showToast(`The Aurelia Diamond Ring in ${name} (Size ${size}) added to your Bag.`);
+      } else {
+        showToast(`The Aurelia Diamond Ring in ${name} (Size ${size}) removed from your Bag.`);
+      }
+    }
+    function viewBag() {
+      const size = localStorage.getItem('ring_size') || 'US 7';
+      const m = metalSelect.value;
+      const name = metalNames[m];
+      showToast(bagQty > 0 ? `Your bag contains: 1x The Aurelia Diamond Ring in ${name} (Size ${size}).` : 'Your shopping bag is empty.');
+    }
+    updateBagUI();
+  </script>
+</body>
+</html>
