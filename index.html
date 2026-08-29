@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Crown-shine | Regal Solutions</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; line-height: 1.5; }
+    body { max-width: 600px; margin: 2rem auto; padding: 0 1rem; }
+    .skip { position: absolute; top: -40px; background: #000; color: #fff; padding: 4px; }
+    .skip:focus { top: 0; }
+    header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #d4af37; padding-bottom: 1rem; }
+    .search-container { position: relative; display: flex; align-items: center; }
+    .search-hint { position: absolute; right: 8px; pointer-events: none; opacity: 0.6; }
+    #search:focus + .search-hint { display: none; }
+    kbd { border: 1px solid #ccc; border-radius: 3px; padding: 1px 4px; font-size: 0.8em; }
+    button[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
+    *:focus-visible { outline: 3px solid #005a9c; outline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to main content</a>
+  <header>
+    <h1>👑 Crown-shine</h1>
+    <div class="search-container">
+      <input type="search" id="search" placeholder="Search..." aria-label="Search site">
+      <span class="search-hint" aria-hidden="true"><kbd>/</kbd></span>
+    </div>
+  </header>
+  <main id="main">
+    <p>Welcome to Crown-shine. Press <kbd>/</kbd> to focus search.</p>
+    <button aria-disabled="true" aria-describedby="status">Book Now</button>
+    <small id="status"><em>(Opening soon)</em></small>
+  </main>
+  <script>
+    document.addEventListener('keydown', e => {
+      if (e.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        e.preventDefault(); document.getElementById('search').focus();
+      }
+    });
+    document.addEventListener('click', e => {
+      if (e.target.closest('button[aria-disabled="true"]')) e.preventDefault();
+    }, true);
+  </script>
+</body>
+</html>
